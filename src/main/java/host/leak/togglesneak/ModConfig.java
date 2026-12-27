@@ -24,6 +24,11 @@ public class ModConfig {
     @Config.LangKey("togglesneak.config.panel.sprintunsneaks")
     public static boolean sprintUnsneaks = true;
 
+    @Config.Comment("Will the player auto unsneak when opening an inventory or container?")
+    @Config.Name("containerUnsneaks")
+    @Config.LangKey("togglesneak.config.panel.containerunsneaks")
+    public static boolean containerUnsneaks = true;
+
     @Config.Comment("Fly boost activated by sprint key in creative mode")
     @Config.Name("flyBoostEnabled")
     @Config.LangKey("togglesneak.config.panel.flyboost")

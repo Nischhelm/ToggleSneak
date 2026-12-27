@@ -2,6 +2,7 @@ package host.leak.togglesneak;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
+import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.init.MobEffects;
 import net.minecraft.util.MovementInput;
@@ -60,7 +61,10 @@ public class ModMovementInput extends MovementInput {
 
     private void handleSneakToggle() {
         if (ModConfig.toggleSneak) {
-            if (sneakKeyDown()) {
+            if (ModConfig.containerUnsneaks && mc.currentScreen instanceof GuiContainer) {
+                sneak = false;
+                sneakWasPressed = 0;
+            } else if (sneakKeyDown()) {
                 if (sneakWasPressed == 0) {
                     if (sneak) sneakWasPressed = -1;
                     else if (mc.player.isRiding() || mc.player.capabilities.isFlying) sneakWasPressed = ModConfig.keyHoldTicks + 1;
