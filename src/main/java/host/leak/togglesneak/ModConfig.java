@@ -75,7 +75,7 @@ public class ModConfig {
     @Config.Name("Mod Enabled")
     @Config.LangKey("togglesneak.config.enable")
     @Config.RequiresMcRestart
-    public static boolean enabled = false;
+    public static boolean enabled = true;
 
     @Mod.EventBusSubscriber(modid = ToggleSneak.MODID)
     private static class EventHandler {
