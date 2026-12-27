@@ -47,7 +47,7 @@ public class ModConfig {
     @Config.RangeInt(min = 0, max = 200)
     public static int keyHoldTicks = 7;
 
-    @Config.Comment("Status display style")
+    @Config.Comment("Status display style. HIDE only hides the display, toggling still works")
     @Config.Name("Status Display")
     @Config.LangKey("togglesneak.config.panel.display")
     public static DisplayStyle statusDisplay = DisplayStyle.COLOR_CODED;
@@ -95,7 +95,7 @@ public class ModConfig {
     @Config.Ignore
     public static boolean configChanged = false;
 
-    public enum DisplayStyle{DISABLED, COLOR_CODED, TEXT}
+    public enum DisplayStyle{HIDE, COLOR_CODED, TEXT}
     public enum HPos{LEFT, CENTER, RIGHT}
     public enum VPos{TOP, MIDDLE, BOTTOM}
 }

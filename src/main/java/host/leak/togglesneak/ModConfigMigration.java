@@ -48,7 +48,8 @@ public class ModConfigMigration {
         String name = value.trim().toUpperCase(Locale.ENGLISH).replace(' ', '_');
         switch (name) {
             case "NO_DISPLAY":
-                return "DISABLED";
+            case "DISABLED":
+                return "HIDE";
             case "TEXT_ONLY":
                 return "TEXT";
             default:
