@@ -79,7 +79,6 @@ public class ModConfig {
     @Config.Comment("Set to false to disable mod entirely")
     @Config.Name("Mod Enabled")
     @Config.LangKey("togglesneak.config.enable")
-    @Config.RequiresMcRestart
     public static boolean enabled = true;
 
     @Mod.EventBusSubscriber(modid = ToggleSneak.MODID)

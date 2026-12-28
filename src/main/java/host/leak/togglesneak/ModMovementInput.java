@@ -25,6 +25,16 @@ public class ModMovementInput extends MovementInput {
         sprintWasPressed = 0;
     }
 
+    public void reset() {
+        sneak = false;
+        sprint = false;
+        sneakWasPressed = 0;
+        sprintWasPressed = 0;
+        if (originalFlySpeed >= 0.0F && mc.player.capabilities.getFlySpeed() == boostedFlySpeed)
+            mc.player.capabilities.setFlySpeed(originalFlySpeed);
+        originalFlySpeed = -1.0F;
+    }
+
     public void updatePlayerMoveState() {
         EntityPlayerSP player = mc.player;
         moveStrafe = 0.0F;

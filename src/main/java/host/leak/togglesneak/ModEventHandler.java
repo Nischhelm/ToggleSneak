@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.gui.GuiChat;
 import net.minecraft.client.settings.KeyBinding;
+import net.minecraft.util.MovementInputFromOptions;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.common.Mod;
@@ -37,8 +38,14 @@ public class ModEventHandler {
 
     @SubscribeEvent
     public static void clientTick(TickEvent.ClientTickEvent event) {
-        if (!ModConfig.enabled) return;
         EntityPlayerSP player = Minecraft.getMinecraft().player;
+        if (!ModConfig.enabled) {
+            if (player != null && player.movementInput == mim) {
+                mim.reset();
+                player.movementInput = new MovementInputFromOptions(Minecraft.getMinecraft().gameSettings);
+            }
+            return;
+        }
         if ((player != null) && (!(player.movementInput instanceof ModMovementInput))) {
             player.movementInput = mim;
             if(!gui.isSubscribed) {

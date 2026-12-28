@@ -27,7 +27,7 @@ public class ModGui extends Gui {
 
     @SubscribeEvent
     public void onRenderGameOverlayPost(RenderGameOverlayEvent.Post event) {
-        if (event.getType() != ElementType.ALL) return;
+        if (!ModConfig.enabled || event.getType() != ElementType.ALL) return;
         if (ModConfig.statusDisplay == ModConfig.DisplayStyle.COLOR_CODED) {
             computeDrawPosIfChanged();
             drawRect(rectX1, rectSnY1, rectX2, rectSnY2, ModConfig.toggleSneak ? getColorInt(0, 0, 196, 150) : getColorInt(196, 196, 196, 64));

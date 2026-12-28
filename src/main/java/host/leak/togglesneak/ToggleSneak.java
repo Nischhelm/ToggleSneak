@@ -22,8 +22,6 @@ public class ToggleSneak {
 
     @EventHandler
     public void init(FMLInitializationEvent event) {
-        if(ModConfig.enabled) {
-            ModEventHandler.initKeybinds();
-        }
+        ModEventHandler.initKeybinds();
     }
 }
