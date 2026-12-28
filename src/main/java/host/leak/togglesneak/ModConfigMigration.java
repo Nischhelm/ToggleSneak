@@ -15,7 +15,7 @@ import java.util.Locale;
 public class ModConfigMigration {
 
     public static void migrate() {
-        File file = new File(Loader.instance().getConfigDir(), ToggleSneak.MODID + ".cfg");
+        File file = new File(Loader.instance().getConfigDir(), Tags.MODID + ".cfg");
         if (!file.exists()) return;
 
         Configuration config = new Configuration(file);

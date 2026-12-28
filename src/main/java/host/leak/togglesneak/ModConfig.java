@@ -6,7 +6,7 @@ import net.minecraftforge.fml.client.event.ConfigChangedEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
-@Config(modid = ToggleSneak.MODID)
+@Config(modid = Tags.MODID)
 public class ModConfig {
 
     @Config.Comment("Will the sneak toggle function be enabled on startup?")
@@ -81,12 +81,12 @@ public class ModConfig {
     @Config.LangKey("togglesneak.config.enable")
     public static boolean enabled = true;
 
-    @Mod.EventBusSubscriber(modid = ToggleSneak.MODID)
+    @Mod.EventBusSubscriber(modid = Tags.MODID)
     private static class EventHandler {
         @SubscribeEvent
         public static void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event) {
-            if (!(event.getModID().equals(ToggleSneak.MODID))) return;
-            ConfigManager.sync(ToggleSneak.MODID, Config.Type.INSTANCE);
+            if (!(event.getModID().equals(Tags.MODID))) return;
+            ConfigManager.sync(Tags.MODID, Config.Type.INSTANCE);
             configChanged = true;
         }
     }

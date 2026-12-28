@@ -5,16 +5,12 @@ import net.minecraftforge.fml.common.Mod.EventHandler;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 
 @Mod(
-        modid = ToggleSneak.MODID,
-        name = ToggleSneak.NAME,
-        version = ToggleSneak.VERSION,
+        modid = Tags.MODID,
+        name = Tags.NAME,
+        version = Tags.VERSION,
         clientSideOnly = true
 )
 public class ToggleSneak {
-    public static final String MODID = "togglesneak";
-    public static final String NAME = "Toggle Sneak&Sprint";
-    public static final String VERSION = "1.2.3";
-
     public ToggleSneak() {
         // Forge reads the @Config class right after the mod is constructed
         ModConfigMigration.migrate();
